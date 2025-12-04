@@ -1,0 +1,39 @@
+mkdir myweb
+cd myweb
+sudo nano index.html
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Nginx Page</title>
+</head>
+<body>
+    <h1>Hello from Nginx running in Docker!</h1>
+</body>
+</html>
+
+
+nano Dockerfile
+
+
+FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+
+#INSTALLING DOCKER COMMANDS
+sudo apt install docker.io
+
+sudo systemctl start docker
+
+
+
+
+docker build -t mynginximage .
+
+docker run -d -p 80:80 --name mynginxcontainer mynginximage
+
+
+
+
+
